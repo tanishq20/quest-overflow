@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quest Overflow – SRM Discussion Forum</title>
+<meta name="claude:search" content="Quest Overflow is a university discussion forum for SRM Institute of Science and Technology. Members sign in with a campus email, ask questions by module (placements, academics, admissions), reply in threads, vote, bookmark and read FAQs. Looks like a modern Stack Overflow or Reddit-style Q&A site with light and dark themes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f6fb;--sf:#fff;--ink:#14213d;--mut:#5d6882;--ln:#dfe4ef;--ac:#1f4fd8;--acs:#e6edff;--gd:#b36b00;--gds:#fff1d6;--ok:#0b7a4b;--oks:#dcf5e8;--bad:#b3261e;--shadow:0 1px 2px rgba(20,33,61,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--sf:#161e33;--ink:#e8ecf7;--mut:#9aa6c4;--ln:#27324f;--ac:#7c9cff;--acs:#1d2a55;--gd:#ffc765;--gds:#3a2c0e;--ok:#5fd6a0;--oks:#12382a;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:#0e1424;--sf:#161e33;--ink:#e8ecf7;--mut:#9aa6c4;--ln:#27324f;--ac:#7c9cff;--acs:#1d2a55;--gd:#ffc765;--gds:#3a2c0e;--ok:#5fd6a0;--oks:#12382a;--bad:#ff8a80}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:.5rem 1rem;font-weight:600}
+:root[data-theme="dark"] .btn{color:#0e1424}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0e1424}}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ln)}
+.btn:hover{filter:brightness(1.08)}
+input,select,textarea{width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:.55rem .7rem}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-weight:600;font-size:.9rem;margin:.8rem 0 .25rem}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sf);border-bottom:1px solid var(--ln);display:flex;gap:.8rem;align-items:center;padding:.6rem 1rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:10}
+.logo{font-size:1.3rem;font-weight:700;color:var(--ac);cursor:pointer;white-space:nowrap}
+.top input{max-width:420px;flex:1}
+.sp{flex:1}
+.wrap{max-width:1120px;margin:0 auto;padding:1rem;display:grid;grid-template-columns:210px minmax(0,1fr) 250px;gap:1.2rem}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:1rem;box-shadow:var(--shadow)}
+.side button.nav{display:flex;gap:.5rem;width:100%;text-align:left;background:none;border:0;padding:.5rem .6rem;border-radius:8px;color:var(--ink)}
+.side button.nav:hover{background:var(--acs)}
+.side button.nav.on{background:var(--acs);color:var(--ac);font-weight:600}
+.side hr{border:0;border-top:1px solid var(--ln);margin:.6rem 0}
+.bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:.8rem}
+.chip{border:1px solid var(--ln);background:var(--sf);border-radius:99px;padding:.2rem .7rem;font-size:.85rem}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tag{background:var(--acs);color:var(--ac);border:0;border-radius:6px;padding:.05rem .5rem;font-size:.8rem}
+.q{display:flex;gap:.9rem;margin-bottom:.7rem}
+.vote{display:flex;flex-direction:column;align-items:center;min-width:42px;gap:2px}
+.vote button{background:none;border:1px solid var(--ln);border-radius:6px;width:30px;height:26px;line-height:1;padding:0;color:var(--mut)}
+.vote button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.vote b{font-family:"Bricolage Grotesque",sans-serif}
+.q h3{font-size:1.1rem;cursor:pointer}.q h3:hover{color:var(--ac)}
+.meta{color:var(--mut);font-size:.85rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.badge{font-size:.75rem;border-radius:6px;padding:.05rem .45rem;font-weight:600}
+.b-off{background:var(--gds);color:var(--gd)}.b-ok{background:var(--oks);color:var(--ok)}.b-n{background:var(--acs);color:var(--ac)}
+.body{white-space:pre-wrap;word-wrap:anywhere}
+.body+.tags,.tags{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0}
+.img{max-width:100%;max-height:320px;border-radius:8px;margin:.5rem 0;border:1px solid var(--ln)}
+.rep{border-left:3px solid var(--ln);padding-left:.8rem;margin:.8rem 0 0 0}
+.rep.acc{border-color:var(--ok)}
+.lk{background:none;border:0;color:var(--mut);padding:0 .3rem;font-size:.85rem}.lk:hover{color:var(--ac)}
+.faq details{border-bottom:1px solid var(--ln);padding:.6rem 0}.faq summary{font-weight:600;cursor:pointer}
+.empty{text-align:center;color:var(--mut);padding:2rem 1rem}
+.modal{position:fixed;inset:0;background:rgba(10,15,30,.55);z-index:20;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:1rem}
+.modal.open{display:flex}.modal .card{width:100%;max-width:620px;margin-top:4vh}
+.emo button{background:none;border:1px solid var(--ln);border-radius:6px;padding:.1rem .4rem;margin:2px}
+.toast{position:fixed;bottom:calc(1rem + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:8px;z-index:30;display:none}
+.auth{max-width:420px;margin:6vh auto;padding:1rem}
+.auth h1{font-size:2rem;color:var(--ac)}
+.tabs{display:flex;gap:.4rem;margin:1rem 0 0}
+.err{color:var(--bad);font-size:.9rem;min-height:1.3em;margin-top:.5rem}
+.note{font-size:.82rem;color:var(--mut)}
+.row{display:flex;gap:.6rem}.row>*{flex:1}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}.side{order:-1}.side .card{display:flex;overflow-x:auto;gap:.3rem;padding:.5rem}.side button.nav{white-space:nowrap;width:auto}.side hr,.aside{display:none}.top input{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+const MODS=[["placements","💼","Placements"],["academics","📚","Academics"],["admissions","🎓","Admissions"],["scholarships","🏅","Scholarships"],["activities","🎭","Extracurricular"],["campus","🏫","College life"]];
+const FAQ={placements:[["When does placement season start?","Pre-placement talks usually begin in the 5th semester, with the main drives starting early in the 6th. Watch the placement cell notices."],["What is the minimum CGPA?","Most companies set a cutoff between 6.0 and 7.5, and no active arrears. Always check each company’s eligibility sheet."],["How do I prepare for aptitude tests?","Practise quantitative, logical and verbal sections weekly, and solve past company papers."]],academics:[["How is attendance calculated?","75% minimum per course is required to sit the end-semester exam, with limited condonation on medical grounds."],["How do I apply for a re-evaluation?","Apply through the academic portal within the window announced after results."]],admissions:[["Which documents do I need at joining?","Mark sheets, transfer certificate, ID proof, photographs and the allotment letter."],["Can I change my branch?","Branch change depends on the current year’s rules and seat availability. Check with the Dean’s office."]],scholarships:[["What scholarships are available?","Merit-based, sports and need-based schemes exist. Applications open at the start of each academic year."]],activities:[["How do I join a club?","Clubs hold recruitment drives in the first month of each semester. Watch the student affairs notices."]],campus:[["Where can I get help with hostel issues?","Contact your hostel warden first, then the student affairs office."]]};
+const EMO=["😀","👍","🙏","🎉","🤔","💡","🔥","✅"];
+const RX=/^[a-z0-9._%+-]+@srmist\.edu\.in$/i;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S={users:[],posts:[],me:null},V={view:"feed",mod:"all",sort:"new",tag:"",q:"",id:null,reply:null},draft="",cImg="";
+const KEY="questoverflow.v1";
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage is full or unavailable. Changes may not persist.")}}
+async function hash(t){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return btoa(unescape(encodeURIComponent(t)))}}
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",2600)}
+const U=e=>S.users.find(u=>u.email===e);
+const ago=t=>{const s=(Date.now()-t)/1000;if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+"m ago";if(s<86400)return Math.floor(s/3600)+"h ago";return Math.floor(s/86400)+"d ago"};
+const score=o=>Object.values(o.votes||{}).reduce((a,b)=>a+b,0);
+const uid=()=>Math.random().toString(36).slice(2,10);
+function who(o){if(o.anon)return`<span class="badge b-n">Anonymous</span>`;const u=U(o.author);if(!u)return"Unknown";return`${esc(u.name)} <span class="badge ${u.role==="management"?"b-off":"b-n"}">${u.role==="management"?"✔ SRM management":esc(u.role)}</span>`}
+async function seed(){
+ const ah=await hash("admin123"),sh=await hash("student123");
+ const now=Date.now(),H=36e5;
+ S.users=[{email:"admin@srmist.edu.in",name:"SRM Admin",hash:ah,role:"management",year:"",bio:"Official forum moderator.",bm:[]},{email:"Manas@srmist.edu.in",name:"Manas S",hash:sh,role:"senior",year:"4th year",bio:"Placed at a product company. Happy to help.",bm:[]},{email:"arjun@srmist.edu.in",name:"Arjun K",hash:sh,role:"student",year:"2nd year",bio:"",bm:[]}];
+ S.posts=[
+ {id:uid(),module:"placements",title:"How should I start preparing for placements in 3rd year?",body:"I’m in my 3rd year and feel behind. Should I focus on DSA first or build projects? Any timeline would help. 🙏",tags:["dsa","preparation"],anon:true,author:"arjun@srmist.edu.in",ts:now-30*H,votes:{"Manas@srmist.edu.in":1},img:"",replies:[]},
+ {id:uid(),module:"academics",title:"Is attendance condonation possible for hackathons?",body:"I missed two days for a national hackathon. Does the university accept this for attendance condonation?",tags:["attendance","rules"],anon:false,author:"arjun@srmist.edu.in",ts:now-8*H,votes:{},img:"",replies:[]},
+ {id:uid(),module:"scholarships",title:"When do scholarship applications open this year?",body:"Looking for merit scholarship dates and the documents required.",tags:["scholarship"],anon:false,author:"Manas@srmist.edu.in",ts:now-3*H,votes:{},img:"",replies:[]}];
+ const p=S.posts[0];
+ p.replies=[{id:uid(),parent:null,body:"Start with DSA basics for 6–8 weeks (arrays, strings, trees), then build one solid project. Add aptitude practice every week. Don’t wait for the season to begin.",author:"Manas@srmist.edu.in",anon:false,ts:now-28*H,votes:{"arjun@srmist.edu.in":1},acc:true},
+ {id:uid(),parent:null,body:"The placement cell runs free mock tests every semester. Check the notice board and the Placements FAQ here.",author:"admin@srmist.edu.in",anon:false,ts:now-20*H,votes:{},acc:false}];
+ save();
+}
+async function init(){const d=load();if(d)S=d;else await seed();try{const t=localStorage.getItem("qo.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}render()}
+const visible=()=>{let l=S.posts.slice();if(V.mod!=="all")l=l.filter(p=>p.module===V.mod);if(V.tag)l=l.filter(p=>p.tags.includes(V.tag));if(V.q){const q=V.q.toLowerCase();l=l.filter(p=>(p.title+" "+p.body+" "+p.tags.join(" ")).toLowerCase().includes(q))}
+ if(V.sort==="top")l.sort((a,b)=>score(b)-score(a)||b.ts-a.ts);else if(V.sort==="open")l=l.filter(p=>!p.replies.length).sort((a,b)=>b.ts-a.ts);else l.sort((a,b)=>b.ts-a.ts);return l};
+function authView(tab="login",err=""){
+ $("#app").innerHTML=`<div class="auth card"><h1 class="logo">Quest Overflow</h1><p style="color:var(--mut);margin:.3rem 0 0">The question-and-answer forum for the SRM community. Use your SRM email to join.</p>
+ <div class="tabs"><button class="chip ${tab==="login"?"on":""}" data-act="tab" data-v="login">Log in</button><button class="chip ${tab==="signup"?"on":""}" data-act="tab" data-v="signup">Sign up</button></div>
+ <div>${tab==="signup"?`<label for="a-n">Full name</label><input id="a-n" autocomplete="name"><div class="row"><div><label for="a-r">I am a</label><select id="a-r"><option>student</option><option>senior</option><option>alumni</option><option>faculty</option></select></div><div><label for="a-y">Year / batch</label><input id="a-y" placeholder="e.g. 2nd year"></div></div>`:""}
+ <label for="a-e">SRM email</label><input id="a-e" type="email" placeholder="name@srmist.edu.in" autocomplete="email">
+ <label for="a-p">Password</label><input id="a-p" type="password" autocomplete="${tab==="login"?"current-password":"new-password"}"><div class="err" id="a-err">${esc(err)}</div>
+ <button class="btn" style="width:100%" data-act="${tab}">${tab==="login"?"Log in":"Create account"}</button>
+ ${tab==="login"?`<p class="note">Demo accounts: <b>admin@srmist.edu.in</b> / admin123 (management) or <b>Manas@srmist.edu.in</b> / student123.</p>`:`<p class="note">Only addresses ending in @srmist.edu.in are accepted.</p>`}</div></div>`}
+function render(){
+ const f=document.activeElement;if($("#rb"))draft=$("#rb").value;
+ if(!S.me||!U(S.me)){authView();return}
+ const me=U(S.me);
+ const tags={};S.posts.forEach(p=>p.tags.forEach(t=>tags[t]=(tags[t]||0)+1));
+ const topTags=Object.entries(tags).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ const pts={};S.posts.forEach(p=>{if(!p.anon)pts[p.author]=(pts[p.author]||0)+5;p.replies.forEach(r=>{if(!r.anon)pts[r.author]=(pts[r.author]||0)+10+(r.acc?15:0)})});
+ const lb=Object.entries(pts).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ let main="";
+ if(V.view==="feed"||V.view==="bm")main=feed();else if(V.view==="post")main=postView();else if(V.view==="faq")main=faqView();else main=profile(me);
+ $("#app").innerHTML=`<header class="top"><span class="logo" data-act="home">Quest Overflow</span><input id="q" type="search" placeholder="Search questions and tags" value="${esc(V.q)}" aria-label="Search"><span class="sp"></span><button class="btn" data-act="ask">Ask a question</button><button class="btn ghost" data-act="theme" aria-label="Toggle theme">◐</button><button class="btn ghost" data-act="prof">${esc(me.name.split(" ")[0])}</button><button class="btn ghost" data-act="out">Log out</button></header>
+ <div class="wrap"><nav class="side"><div class="card"><button class="nav ${V.view==="feed"&&V.mod==="all"?"on":""}" data-act="mod" data-v="all">🏠 All questions</button>${MODS.map(m=>`<button class="nav ${V.view==="feed"&&V.mod===m[0]?"on":""}" data-act="mod" data-v="${m[0]}">${m[1]} ${m[2]}</button>`).join("")}<hr><button class="nav ${V.view==="faq"?"on":""}" data-act="faq">❓ FAQs</button><button class="nav ${V.view==="bm"?"on":""}" data-act="bm">🔖 Bookmarks</button></div></nav>
+ <main>${main}</main><aside class="aside"><div class="card"><h3>Popular tags</h3><div class="tags">${topTags.map(t=>`<button class="tag" data-act="tag" data-v="${esc(t[0])}">#${esc(t[0])} ${t[1]}</button>`).join("")||"<span class='note'>No tags yet</span>"}</div></div><div class="card" style="margin-top:1rem"><h3>Top contributors</h3>${lb.map(([e,p])=>`<div class="meta" style="justify-content:space-between;margin-top:.5rem"><span>${esc(U(e)?.name||e)}</span><b>${p} pts</b></div>`).join("")||"<span class='note'>Answer a question to get on the board</span>"}</div></aside></div>`;
+ if(f&&f.id==="q"){const q=$("#q");q.focus();q.setSelectionRange(q.value.length,q.value.length)}
+ if($("#rb"))$("#rb").value=draft;
+}
+function qcard(p){const me=U(S.me);const mine=(p.votes||{})[S.me]||0;
+ return`<div class="card q"><div class="vote"><button class="${mine===1?"on":""}" data-act="vote" data-id="${p.id}" data-v="1" aria-label="Upvote">▲</button><b>${score(p)}</b><button class="${mine===-1?"on":""}" data-act="vote" data-id="${p.id}" data-v="-1" aria-label="Downvote">▼</button></div>
+ <div style="flex:1;min-width:0"><h3 data-act="open" data-id="${p.id}">${esc(p.title)}</h3><div class="body" style="max-height:3.2em;overflow:hidden;color:var(--mut)">${esc(p.body)}</div><div class="tags"><span class="tag" style="background:var(--gds);color:var(--gd)">${esc(MODS.find(m=>m[0]===p.module)?.[2]||"")}</span>${p.tags.map(t=>`<button class="tag" data-act="tag" data-v="${esc(t)}">#${esc(t)}</button>`).join("")}</div>
+ <div class="meta"><span>${who(p)}</span><span>${ago(p.ts)}</span><span class="badge ${p.replies.length?"b-ok":"b-n"}">${p.replies.length} ${p.replies.length===1?"answer":"answers"}</span><button class="lk" data-act="bmk" data-id="${p.id}">${me.bm.includes(p.id)?"🔖 Saved":"Save"}</button></div></div></div>`}
+function feed(){
+ let l=V.view==="bm"?S.posts.filter(p=>U(S.me).bm.includes(p.id)):visible();
+ const title=V.view==="bm"?"Bookmarks":V.mod==="all"?"All questions":MODS.find(m=>m[0]===V.mod)[2];
+ return`<div class="bar"><h2 style="margin-right:auto">${title} <span class="note">${l.length}</span></h2>${V.view==="feed"?[["new","Newest"],["top","Top voted"],["open","Unanswered"]].map(s=>`<button class="chip ${V.sort===s[0]?"on":""}" data-act="sort" data-v="${s[0]}">${s[1]}</button>`).join(""):""}</div>
+ ${V.tag?`<div class="bar"><span class="chip on">#${esc(V.tag)}</span><button class="lk" data-act="tag" data-v="">Clear tag filter</button></div>`:""}
+ ${l.map(qcard).join("")||`<div class="card empty">${V.view==="bm"?"Nothing saved yet. Use Save on any question.":"No questions match. Ask the first one."}</div>`}`}
+function repHtml(p,r,d){const me=U(S.me),mine=(r.votes||{})[S.me]||0,kids=p.replies.filter(x=>x.parent===r.id);
+ return`<div class="rep ${r.acc?"acc":""}"><div class="body">${esc(r.body)}</div><div class="meta" style="margin-top:.3rem"><span class="vote" style="flex-direction:row;gap:4px;min-width:0"><button class="${mine===1?"on":""}" data-act="rvote" data-id="${p.id}" data-r="${r.id}" data-v="1" aria-label="Upvote reply">▲</button><b>${score(r)}</b><button class="${mine===-1?"on":""}" data-act="rvote" data-id="${p.id}" data-r="${r.id}" data-v="-1" aria-label="Downvote reply">▼</button></span><span>${who(r)}</span><span>${ago(r.ts)}</span>${r.acc?`<span class="badge b-ok">✓ Accepted</span>`:""}${d<3?`<button class="lk" data-act="replyto" data-r="${r.id}">Reply</button>`:""}${p.author===S.me&&!p.anon||me.role==="management"||p.author===S.me?`<button class="lk" data-act="accept" data-id="${p.id}" data-r="${r.id}">${r.acc?"Unaccept":"Accept"}</button>`:""}${(r.author===S.me||me.role==="management")?`<button class="lk" data-act="delr" data-id="${p.id}" data-r="${r.id}">Delete</button>`:""}</div>
+ ${V.reply===r.id?`<div style="margin-top:.5rem"><textarea id="rr" style="min-height:70px" placeholder="Write a reply"></textarea><div class="bar" style="margin-top:.4rem"><button class="btn" data-act="sendr" data-id="${p.id}" data-r="${r.id}">Post reply</button><button class="btn ghost" data-act="replyto" data-r="">Cancel</button></div></div>`:""}
+ ${kids.map(k=>repHtml(p,k,d+1)).join("")}</div>`}
+function postView(){const p=S.posts.find(x=>x.id===V.id);if(!p){V.view="feed";return feed()}
+ const me=U(S.me),tops=p.replies.filter(r=>!r.parent).sort((a,b)=>(b.acc-a.acc)||score(b)-score(a)||a.ts-b.ts);
+ return`<button class="lk" data-act="back">← Back to questions</button><div class="card" style="margin-top:.5rem">${qcard(p).replace(/<div class="card q">/,'<div class="q" style="margin:0">').replace(/style="max-height:3\.2em;overflow:hidden;color:var\(--mut\)"/,"").replace(/<h3 data-act="open"[^>]*>/,"<h2>").replace("</h3>","</h2>")}
+ ${p.img?`<img class="img" src="${p.img}" alt="Attachment for this question">`:""}${(p.author===S.me||me.role==="management")?`<button class="lk" data-act="delp" data-id="${p.id}">Delete question</button>`:""}</div>
+ <h3 style="margin:1rem 0 .5rem">${p.replies.length} ${p.replies.length===1?"answer":"answers"}</h3><div class="card">${tops.map(r=>repHtml(p,r,0)).join("")||`<div class="empty">No answers yet. Be the first to help.</div>`}
+ <label for="rb">Your answer</label><textarea id="rb" placeholder="Share what you know"></textarea><div class="bar" style="margin-top:.5rem"><label style="margin:0;font-weight:400"><input type="checkbox" id="ra" style="width:auto"> Answer anonymously</label><span class="sp"></span><button class="btn" data-act="sendr" data-id="${p.id}" data-r="">Post answer</button></div></div>`}
+function faqView(){return`<h2 style="margin-bottom:.8rem">Frequently asked questions</h2>${MODS.map(m=>`<div class="card faq" style="margin-bottom:.8rem"><h3>${m[1]} ${m[2]}</h3>${(FAQ[m[0]]||[]).map(([q,a])=>`<details><summary>${esc(q)}</summary><p style="margin:.4rem 0 0;color:var(--mut)">${esc(a)}</p></details>`).join("")}<button class="lk" data-act="mod" data-v="${m[0]}">Browse ${m[2]} questions</button></div>`).join("")}`}
+function profile(u){const mine=S.posts.filter(p=>p.author===u.email&&!p.anon).length,ans=S.posts.reduce((a,p)=>a+p.replies.filter(r=>r.author===u.email&&!r.anon).length,0);
+ return`<div class="card"><h2>${esc(u.name)}</h2><p class="meta">${esc(u.email)} · ${esc(u.role)}</p><p class="meta"><b>${mine}</b> questions · <b>${ans}</b> answers · <b>${u.bm.length}</b> saved</p>
+ <label for="p-n">Name</label><input id="p-n" value="${esc(u.name)}"><label for="p-y">Year / batch</label><input id="p-y" value="${esc(u.year)}"><label for="p-b">About you</label><textarea id="p-b">${esc(u.bio)}</textarea><div class="err" id="p-err"></div><button class="btn" data-act="saveprof">Save profile</button></div>`}
+function composer(){const m=$("#modal");cImg="";
+ m.innerHTML=`<div class="card"><h2>Ask a question</h2><label for="c-t">Title</label><input id="c-t" maxlength="140" placeholder="Be specific so seniors can help"><label for="c-m">Module</label><select id="c-m">${MODS.map(x=>`<option value="${x[0]}" ${V.mod===x[0]?"selected":""}>${x[2]}</option>`).join("")}</select>
+ <label for="c-b">Details</label><textarea id="c-b"></textarea><div class="emo">${EMO.map(e=>`<button type="button" data-act="emo" data-v="${e}" aria-label="Insert ${e}">${e}</button>`).join("")}</div>
+ <label for="c-g">Tags (comma separated, up to 5)</label><input id="c-g" placeholder="e.g. dsa, resume"><label for="c-i">Attach image (max 400 KB)</label><input id="c-i" type="file" accept="image/*">
+ <label style="font-weight:400;margin-top:.8rem"><input type="checkbox" id="c-a" style="width:auto"> Post anonymously</label><div class="err" id="c-err"></div><div class="bar"><button class="btn" data-act="publish">Post question</button><button class="btn ghost" data-act="close">Cancel</button></div></div>`;
+ m.classList.add("open");$("#c-t").focus();
+ $("#c-i").onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>4e5){$("#c-err").textContent="Image is over 400 KB. Choose a smaller one.";e.target.value="";return}const r=new FileReader();r.onload=()=>{cImg=r.result;$("#c-err").textContent=""};r.readAsDataURL(f)}}
+const closeM=()=>$("#modal").classList.remove("open");
+function findR(p,id){return p.replies.find(r=>r.id===id)}
+function vote(o,v){o.votes=o.votes||{};if(o.votes[S.me]===v)delete o.votes[S.me];else o.votes[S.me]=v}
+document.addEventListener("click",async e=>{
+ const t=e.target.closest("[data-act]");if(!t){if(e.target.id==="modal")closeM();return}
+ const a=t.dataset.act,v=t.dataset.v,id=t.dataset.id,p=id&&S.posts.find(x=>x.id===id);
+ if(a==="tab"){authView(v);return}
+ if(a==="login"||a==="signup"){
+  const em=$("#a-e").value.trim().toLowerCase(),pw=$("#a-p").value,er=m=>{$("#a-err").textContent=m};
+  if(!RX.test(em))return er("Use your SRM email (name@srmist.edu.in).");
+  if(pw.length<6)return er("Password must be at least 6 characters.");
+  const h=await hash(pw);
+  if(a==="login"){const u=U(em);if(!u||u.hash!==h)return er("Email or password is incorrect.");S.me=em}
+  else{const n=$("#a-n").value.trim();if(n.length<2)return er("Enter your full name.");if(U(em))return er("This email already has an account. Log in instead.");
+   S.users.push({email:em,name:n,hash:h,role:$("#a-r").value,year:$("#a-y").value.trim(),bio:"",bm:[]});S.me=em;toast("Welcome to Quest Overflow")}
+  save();V={view:"feed",mod:"all",sort:"new",tag:"",q:"",id:null,reply:null};render();return}
+ if(a==="out"){S.me=null;save();authView();return}
+ if(a==="theme"){const d=document.documentElement,dark=getComputedStyle(d).getPropertyValue("--bg").trim()==="#0e1424";d.dataset.theme=dark?"light":"dark";try{localStorage.setItem("qo.theme",d.dataset.theme)}catch(x){}return}
+ if(a==="home"){V={...V,view:"feed",mod:"all",tag:"",q:""}}
+ else if(a==="mod"){V={...V,view:"feed",mod:v,tag:""}}
+ else if(a==="faq")V.view="faq";else if(a==="bm")V.view="bm";else if(a==="prof")V.view="prof";
+ else if(a==="sort")V.sort=v;
+ else if(a==="tag"){V.tag=v;V.view="feed"}
+ else if(a==="open"){V.view="post";V.id=id;V.reply=null;draft=""}
+ else if(a==="back")V.view="feed";
+ else if(a==="ask"){composer();return}
+ else if(a==="close"){closeM();return}
+ else if(a==="emo"){const b=$("#c-b");b.value+=v;b.focus();return}
+ else if(a==="vote"){vote(p,+v);save()}
+ else if(a==="rvote"){vote(findR(p,t.dataset.r),+v);save()}
+ else if(a==="bmk"){const bm=U(S.me).bm,i=bm.indexOf(id);i>=0?bm.splice(i,1):bm.push(id);save();toast(i>=0?"Removed from bookmarks":"Saved to bookmarks")}
+ else if(a==="replyto"){V.reply=t.dataset.r||null}
+ else if(a==="accept"){const r=findR(p,t.dataset.r),was=r.acc;p.replies.forEach(x=>x.acc=false);r.acc=!was;save()}
+ else if(a==="delr"){if(!confirm("Delete this reply and its sub-replies?"))return;const rm=new Set([t.dataset.r]);let ch=true;while(ch){ch=false;p.replies.forEach(x=>{if(!rm.has(x.id)&&rm.has(x.parent)){rm.add(x.id);ch=true}})}p.replies=p.replies.filter(x=>!rm.has(x.id));save()}
+ else if(a==="delp"){if(!confirm("Delete this question?"))return;S.posts=S.posts.filter(x=>x.id!==id);S.users.forEach(u=>u.bm=u.bm.filter(b=>b!==id));V.view="feed";save()}
+ else if(a==="sendr"){const rid=t.dataset.r,txt=(rid?$("#rr"):$("#rb")).value.trim();if(txt.length<2)return toast("Write something first");
+  p.replies.push({id:uid(),parent:rid||null,body:txt,author:S.me,anon:!rid&&$("#ra")?.checked||false,ts:Date.now(),votes:{},acc:false});draft="";V.reply=null;save();toast("Answer posted")}
+ else if(a==="publish"){const ti=$("#c-t").value.trim(),bo=$("#c-b").value.trim(),er=m=>{$("#c-err").textContent=m};
+  if(ti.length<8)return er("Title needs at least 8 characters.");if(bo.length<10)return er("Add a few more details (10+ characters).");
+  const tg=[...new Set($("#c-g").value.toLowerCase().split(",").map(x=>x.trim().replace(/[^a-z0-9-]/g,"")).filter(Boolean))].slice(0,5);
+  const np={id:uid(),module:$("#c-m").value,title:ti,body:bo,tags:tg,anon:$("#c-a").checked,author:S.me,ts:Date.now(),votes:{},img:cImg,replies:[]};
+  S.posts.unshift(np);save();closeM();V={...V,view:"post",id:np.id,reply:null};toast("Question posted")}
+ else if(a==="saveprof"){const n=$("#p-n").value.trim();if(n.length<2){$("#p-err").textContent="Name needs at least 2 characters.";return}const u=U(S.me);u.name=n;u.year=$("#p-y").value.trim();u.bio=$("#p-b").value.trim();save();toast("Profile saved")}
+ render()});
+document.addEventListener("input",e=>{if(e.target.id==="q"){V.q=e.target.value;if(V.view!=="feed")V.view="feed";clearTimeout(input.t);input.t=setTimeout(render,200)}});
+function input(){}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM();if(e.key==="Enter"&&e.target.closest(".auth")&&e.target.tagName==="INPUT"){const b=document.querySelector(".auth .btn[data-act=login],.auth .btn[data-act=signup]");b&&b.click()}});
+init();
+</script>
+</body>
+</html>
